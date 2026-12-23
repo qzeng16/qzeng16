@@ -1,55 +1,31 @@
-# Hi, I'm Qihong Zeng 👋
+# Qihong Zeng
 
-MS in Systems Engineering @ Johns Hopkins University  
+**Applied AI & Forward Deployed Engineering** · Systems Engineering at Johns Hopkins University
 
-I am interested in building reliable AI systems, especially in the areas of LLM reasoning, retrieval-based systems, and evidence-grounded machine learning.
+I build tools that help people check an AI system’s work. My projects focus on retrieving evidence, flagging uncertain answers, and giving reviewers a way to trace decisions back to source documents.
 
----
+## [LedgerWorks](https://github.com/qzeng16/enterprise-ai-reconciliation-platform) · Invoice reconciliation
 
-## Research & Technical Interests
+What happens when an invoice lists 100 units but the warehouse received 90? LedgerWorks compares invoices with purchase orders and goods receipts, shows the source records behind each discrepancy, and records the reviewer’s decision.
 
-- Large Language Models
-- Retrieval-Augmented Generation
-- AI Reliability
-- Evidence-Aware Reasoning
-- NLP and Semantic Search
-- Applied Machine Learning
+I built the review interface in React and TypeScript, the API in FastAPI, and the job queue with Redis and Celery. PostgreSQL keeps the job state. The system uses rules for matching and can use an LLM to extract PDF fields and explain discrepancies.
 
----
+In a [synthetic run on AWS](https://github.com/qzeng16/enterprise-ai-reconciliation-platform/blob/main/docs/evaluation-results.md), **6 of 13 submissions matched and 7 were flagged**. Resubmitting the same request returned the existing job.
 
-## Featured Project
+[Walk through the workflow](https://github.com/qzeng16/enterprise-ai-reconciliation-platform/blob/main/docs/user-guide.md) · [Architecture](https://github.com/qzeng16/enterprise-ai-reconciliation-platform/blob/main/docs/system-architecture.md) · [Deployment and CI/CD](https://github.com/qzeng16/enterprise-ai-reconciliation-platform/blob/main/docs/aws-cd.md)
 
-### Evidence-Aware LLM Reasoning System
+## AI evaluation and multimodal reasoning
 
-A lightweight claim verification system that retrieves relevant evidence using sentence-transformer embeddings and applies query-aware reasoning rules to classify claims as **Supported**, **Refuted**, or **Uncertain**.
+| Project | What I tested |
+| --- | --- |
+| [Multimodal ToM Agent](https://github.com/qzeng16/multimodal-tom-agent) | How does rejecting low-confidence answers affect accuracy and coverage when inferring beliefs from video? [Try the demo](https://huggingface.co/spaces/qzeng16/multimodal-tom-agent) |
+| [Evidence-Aware LLM](https://github.com/qzeng16/Evidence-Aware-LLM) | How do retrieval, reranking, and abstention thresholds affect claim verification? |
+| [Multimodal Evidence Agent](https://github.com/qzeng16/multimodal-evidence-agent) | Can a reviewer retrace a visual claim through OCR results, selected evidence, and a record of tool calls? |
 
-**Tech Stack:** Python · SentenceTransformers · Semantic Search · Retrieval · Claim Verification
+## Tools I use
 
-Repository: [Evidence-Aware-LLM](https://github.com/qzeng16/Evidence-Aware-LLM)
+- **AI and evaluation** · PyTorch, Sentence Transformers, BLIP, OCR, retrieval, regression tests
+- **Applications** · Python, FastAPI, SQLAlchemy, PostgreSQL, Redis, Celery, React, TypeScript
+- **Deployment** · Docker Compose, AWS (EC2, RDS, S3), CloudFormation, GitHub Actions
 
----
-
-## Skills
-
-- Python
-- Machine Learning
-- NLP
-- Semantic Search
-- Sentence Embeddings
-- Retrieval Systems
-- Data Processing
-- Git / GitHub
-
----
-
-## Currently Working On
-
-- Improving my AI/ML project portfolio
-- Building stronger foundations in PyTorch and deep learning
-- Exploring research opportunities related to LLM reliability and retrieval-based reasoning
-
----
-
-## Contact
-
-Email: qzeng16@jh.edu
+[Email me](mailto:qzeng16@jh.edu)
